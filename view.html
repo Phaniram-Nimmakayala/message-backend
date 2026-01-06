@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>View Messages</title>
+
+<style>
+table{
+    width: 70%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+th,td{
+    border: 1px solid black;
+    padding: 8px;
+    text-align: center;
+}
+th{
+    background: lightgray;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>Stored Messages</h2>
+
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Email</th>
+<th>Message</th>
+</tr>
+</thead>
+
+<tbody id="table-body"></tbody>
+
+</table>
+
+<script>
+async function loadMessages(){
+    const res = await fetch("http://localhost:5000/messages");
+    const data = await res.json();
+
+    const tbody = document.getElementById("table-body");
+    tbody.innerHTML = "";
+
+    data.forEach(row => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+            <td>${row.id}</td>
+            <td>${row.name}</td>
+            <td>${row.email}</td>
+            <td>${row.message}</td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+loadMessages();
+</script>
+
+</body>
+</html>
